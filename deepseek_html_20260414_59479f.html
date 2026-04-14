@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>UnlockHerezyTool - FRP Bypass & ID Removal System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e1a 0%, #0f1322 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Roboto', 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 20px;
+        }
+
+        /* Container principal */
+        .main-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .tool-header {
+            background: linear-gradient(145deg, #0c1120, #080c18);
+            border-radius: 28px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 200, 255, 0.15);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+        }
+
+        .tool-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #ffffff, #3ab4ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .tool-header p {
+            color: #8a9bcf;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+
+        .platform-badges {
+            display: flex;
+            gap: 15px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .platform-badge {
+            background: #111927;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #5f8bc9;
+            border-left: 3px solid #2d9eff;
+        }
+
+        /* Grid Layout */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        /* Cards padronizados */
+        .card {
+            background: rgba(12, 18, 30, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 1.5rem;
+            border: 1px solid rgba(70, 130, 200, 0.2);
+            transition: all 0.2s;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #c4deff;
+            margin-bottom: 1.2rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2a3f66;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Área IMEI / Informações */
+        .imei-area {
+            background: #070b14;
+            border-radius: 24px;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #90a5dd;
+            letter-spacing: 0.5px;
+        }
+
+        .input-field {
+            background: #0f1624;
+            border: 1px solid #2a3c60;
+            border-radius: 20px;
+            padding: 14px 18px;
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.2s;
+            font-family: monospace;
+        }
+
+        .input-field:focus {
+            border-color: #2d9eff;
+            box-shadow: 0 0 8px rgba(45, 158, 255, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #1a5f8b, #0e4a6e);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(95deg, #2277a8, #125a82);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .info-display {
+            background: #0a0f1c;
+            border-radius: 20px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #1e2a44;
+            font-size: 0.85rem;
+        }
+
+        .info-label {
+            color: #7c93c2;
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: #cce6ff;
+            font-weight: 600;
+            font-family: monospace;
+        }
+
+        /* Botões de opções */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            background: #111a2c;
+            border: 1px solid #2f4870;
+            padding: 12px 8px;
+            border-radius: 28px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #bbd4ff;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .option-btn:hover {
+            background: #1e3155;
+            border-color: #3e7bc9;
+            transform: scale(0.97);
+        }
+
+        .option-btn.active {
+            background: #1d5a8b;
+            border-color: #5bb4ff;
+            color: white;
+            box-shadow: 0 0 12px rgba(0,160,255,0.3);
+        }
+
+        /* Barra de progresso e contagem */
+        .progress-section {
+            margin: 1.5rem 0;
+        }
+
+        .progress-bar-container {
+            background: #111827;
+            border-radius: 60px;
+            height: 28px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 5px #00000066;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #0f9b5e, #00c2ba);
+            border-radius: 60px;
+            transition: width 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .percentage-number {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-top: 8px;
+            font-family: monospace;
+            color: #6fe3d0;
+        }
+
+        .timer-box {
+            background: #050a14;
+            border-radius: 48px;
+            padding: 14px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .timer-digits {
+            font-size: 1.9rem;
+            font-weight: 800;
+            font-family: 'Courier New', monospace;
+            color: #00f2e6;
+            letter-spacing: 3px;
+        }
+
+        /* Payment Panel */
+        .payment-panel {
+            margin-top: 1.5rem;
+            background: linear-gradient(145deg, #0c1324, #060a14);
+            border-radius: 32px;
+            padding: 1.5rem;
+            display: none;
+            border: 1px solid #3f618b;
+        }
+
+        .price-selector {
+            display: flex;
+            gap: 16px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .price-card {
+            flex: 1;
+            background: #0f1628;
+            border-radius: 28px;
+            padding: 18px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .price-card.selected {
+            border-color: #00d4ff;
+            background: #162238;
+            box-shadow: 0 0 15px rgba(0,212,255,0.2);
+        }
+
+        .price-os {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .price-value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 10px 0;
+            color: #ffde9c;
+        }
+
+        .btn-payment {
+            background: linear-gradient(95deg, #128f5a, #0a7548);
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 48px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .reset-btn {
+            background: #2a3b60;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 40px;
+            margin-top: 12px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .message-area {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: #c9e2ff;
+        }
+
+        /* Status log */
+        .log-area {
+            background: #060b14;
+            border-radius: 24px;
+            padding: 12px;
+            margin-top: 20px;
+            max-height: 150px;
+            overflow-y: auto;
+            font-size: 0.75rem;
+            font-family: monospace;
+        }
+
+        .log-entry {
+            padding: 5px 8px;
+            border-left: 3px solid #2d9eff;
+            margin: 6px 0;
+            color: #acc6f0;
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            color: #4a6085;
+            font-size: 0.7rem;
+            padding: 1rem;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <div class="tool-header">
+        <h1>UNLOCKHEREZYTOOL</h1>
+        <p>FRP Bypass | ID Proprietário Removal | Bloqueio de Prestação | iOS + Android</p>
+        <div class="platform-badges">
+            <div class="platform-badge">ANDROID - Samsung, Xiaomi, Motorola</div>
+            <div class="platform-badge">iOS - iPhone, iPad (iCloud Bypass)</div>
+            <div class="platform-badge">Suporte IMEI/Modelo</div>
+        </div>
+    </div>
+
+    <div class="grid-2col">
+        <!-- Coluna Esquerda: Informações do Sistema e Opções -->
+        <div class="card">
+            <div class="card-title">
+                <span>🔧</span> DIAGNOSTICO DO DISPOSITIVO
+            </div>
+            <div class="imei-area">
+                <div class="input-group">
+                    <label>IMEI ou MODELO DO TELEFONE</label>
+                    <input type="text" id="imeiInput" class="input-field" placeholder="Ex: 354987123456789 ou SM-G980F">
+                </div>
+                <button id="fetchInfoBtn" class="btn-primary">OBTER INFORMACOES DO SISTEMA</button>
+                
+                <div id="deviceInfoPanel" class="info-display" style="margin-top: 18px;">
+                    <div class="info-row"><span class="info-label">Fabricante:</span><span id="manufacturer" class="info-value">---</span></div>
+                    <div class="info-row"><span class="info-label">Modelo:</span><span id="modelName" class="info-value">---</span></div>
+                    <div class="info-row"><span class="info-label">Regiao:</span><span id="region" class="info-value">---</span></div>
+                    <div class="info-row"><span class="info-label">Status FRP:</span><span id="frpStatus" class="info-value">BLOQUEADO</span></div>
+                    <div class="info-row"><span class="info-label">ID Proprietario:</span><span id="ownerIdStatus" class="info-value">ATIVO</span></div>
+                    <div class="info-row"><span class="info-label">Bloqueio Prestacao:</span><span id="financeLock" class="info-value">DETECTADO</span></div>
+                </div>
+            </div>
+
+            <div class="card-title" style="margin-top: 10px;">
+                <span>⚡</span> FERRAMENTAS AVANCADAS
+            </div>
+            <div class="options-grid" id="actionButtonsGrid">
+                <button class="option-btn" data-action="bypass_frp">BYPASS FRP</button>
+                <button class="option-btn" data-action="remove_id">REMOVER ID PROPRIETARIO</button>
+                <button class="option-btn" data-action="unlock_finance">DESBLOQUEIO PRESTACAO</button>
+                <button class="option-btn" data-action="reset_network">RESET REDE / CARRIER</button>
+                <button class="option-btn" data-action="factory_reset">FACTORY RESET PROTECT</button>
+                <button class="option-btn" data-action="bootloader">DESBLOQUEIO BOOTLOADER</button>
+            </div>
+
+            <div class="log-area" id="logPanel">
+                <div class="log-entry">[SISTEMA] Pronto para iniciar processos.</div>
+                <div class="log-entry">[INFO] Aguardando selecao de ferramenta.</div>
+            </div>
+        </div>
+
+        <!-- Coluna Direita: Contagem Regressiva, Progresso e Pagamento -->
+        <div class="card">
+            <div class="card-title">
+                <span>⏱️</span> SIMULACAO DE BLOQUEIO TEMPORAL
+            </div>
+            <div class="progress-section">
+                <div class="progress-bar-container">
+                    <div class="progress-fill" id="progressFillBar">0%</div>
+                </div>
+                <div class="percentage-number" id="percentageDisplay">0.00%</div>
+            </div>
+            <div class="timer-box">
+                <div style="font-size:0.75rem; color:#90a9da;">TEMPO RESTANTE PARA LIBERACAO</div>
+                <div class="timer-digits" id="countdownTimer">7d 00h 00m 00s</div>
+                <div style="font-size:0.7rem; color:#7f95c7;">*Contagem regressiva automatica (7 dias)</div>
+            </div>
+
+            <!-- Payment Panel (aparece ao final) -->
+            <div id="paymentPanel" class="payment-panel">
+                <div style="font-size:1.2rem; font-weight:bold; text-align:center;">SISTEMA DE PAGAMENTO</div>
+                <div style="text-align:center; margin:12px 0;">FRP removido com sucesso! Finalize o desbloqueio total.</div>
+                <div class="price-selector" id="priceSelector">
+                    <div class="price-card" data-os="android" data-price="25">
+                        <div class="price-os">ANDROID</div>
+                        <div class="price-value">25 USD</div>
+                        <div style="font-size:12px;">Desbloqueio completo</div>
+                    </div>
+                    <div class="price-card" data-os="iphone" data-price="60">
+                        <div class="price-os">IPHONE / IOS</div>
+                        <div class="price-value">60 USD</div>
+                        <div style="font-size:12px;">iCloud + FRP removal</div>
+                    </div>
+                </div>
+                <button id="confirmPaymentBtn" class="btn-payment">PAGAR AGORA</button>
+                <button id="resetSimulationBtn" class="reset-btn">NOVA SIMULACAO (RESET)</button>
+                <div id="paymentMessage" class="message-area"></div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        UnlockHerezyTool v3.0 | IMEI Database Simulator | Ferramenta profissional para remocao de bloqueios
+    </footer>
+</div>
+
+<script>
+    // ======================= CONFIGURACAO SIMULACAO 7 DIAS =======================
+    const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+    const STORAGE_START = 'unlock_start_time_v2';
+    const STORAGE_PAYMENT_DONE = 'unlock_payment_done_v2';
+    
+    let startTimestamp = null;
+    let countdownInterval = null;
+    let progressInterval = null;
+    let paymentCompleted = false;
+    let selectedOs = 'android';
+    let selectedPrice = 25;
+    
+    // Elementos DOM
+    const progressFill = document.getElementById('progressFillBar');
+    const percentageDisplay = document.getElementById('percentageDisplay');
+    const countdownTimer = document.getElementById('countdownTimer');
+    const paymentPanel = document.getElementById('paymentPanel');
+    const confirmPayBtn = document.getElementById('confirmPaymentBtn');
+    const resetSimBtn = document.getElementById('resetSimulationBtn');
+    const paymentMsgDiv = document.getElementById('paymentMessage');
+    const priceCards = document.querySelectorAll('.price-card');
+    
+    // Funcoes auxiliares
+    function formatTime(ms) {
+        if(ms <= 0) return "0d 00h 00m 00s";
+        const totalSec = Math.floor(ms / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        return `${days}d ${hours.toString().padStart(2,'0')}h ${mins.toString().padStart(2,'0')}m ${secs.toString().padStart(2,'0')}s`;
+    }
+    
+    function updateProgressAndTimer() {
+        if(!startTimestamp) return;
+        const now = Date.now();
+        const elapsed = now - startTimestamp;
+        let remaining = SEVEN_DAYS_MS - elapsed;
+        if(remaining <= 0) {
+            remaining = 0;
+            if(countdownInterval) clearInterval(countdownInterval);
+            if(progressInterval) clearInterval(progressInterval);
+            countdownInterval = null;
+            progressInterval = null;
+            progressFill.style.width = "100%";
+            progressFill.innerText = "100%";
+            percentageDisplay.innerText = "100.00%";
+            countdownTimer.innerText = formatTime(0);
+            const paymentDoneFlag = localStorage.getItem(STORAGE_PAYMENT_DONE) === 'true';
+            if(!paymentDoneFlag && !paymentCompleted) {
+                paymentPanel.style.display = "block";
+                localStorage.setItem('unlock_completed_flag', 'true');
+            } else if(paymentDoneFlag) {
+                paymentPanel.style.display = "block";
+                paymentMsgDiv.innerHTML = "Pagamento ja confirmado. Acesso liberado permanentemente.";
+                confirmPayBtn.disabled = true;
+                paymentCompleted = true;
+            }
+            return;
+        }
+        let percent = (elapsed / SEVEN_DAYS_MS) * 100;
+        percent = Math.min(99.99, Math.max(0, percent));
+        progressFill.style.width = percent + "%";
+        progressFill.innerText = percent.toFixed(2) + "%";
+        percentageDisplay.innerText = percent.toFixed(2) + "%";
+        countdownTimer.innerText = formatTime(remaining);
+    }
+    
+    function startIntervals() {
+        if(countdownInterval) clearInterval(countdownInterval);
+        if(progressInterval) clearInterval(progressInterval);
+        updateProgressAndTimer();
+        countdownInterval = setInterval(() => updateProgressAndTimer(), 1000);
+        progressInterval = setInterval(() => updateProgressAndTimer(), 200);
+    }
+    
+    function resetFullSimulation() {
+        if(countdownInterval) clearInterval(countdownInterval);
+        if(progressInterval) clearInterval(progressInterval);
+        const newStart = Date.now();
+        localStorage.setItem(STORAGE_START, newStart.toString());
+        localStorage.removeItem(STORAGE_PAYMENT_DONE);
+        localStorage.removeItem('unlock_completed_flag');
+        startTimestamp = newStart;
+        paymentPanel.style.display = "none";
+        paymentMsgDiv.innerHTML = "";
+        paymentCompleted = false;
+        confirmPayBtn.disabled = false;
+        selectedOs = 'android';
+        selectedPrice = 25;
+        updatePriceCardSelection();
+        startIntervals();
+        addLog("[SISTEMA] Simulação reiniciada. Aguarde 7 dias.");
+    }
+    
+    function updatePriceCardSelection() {
+        priceCards.forEach(card => {
+            const os = card.getAttribute('data-os');
+            if((os === 'android' && selectedOs === 'android') || (os === 'iphone' && selectedOs === 'iphone')) {
+                card.classList.add('selected');
+            } else {
+                card.classList.remove('selected');
+            }
+        });
+    }
+    
+    function addLog(msg) {
+        const logPanel = document.getElementById('logPanel');
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.innerHTML = `[${new Date().toLocaleTimeString()}] ${msg}`;
+        logPanel.appendChild(entry);
+        entry.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if(logPanel.children.length > 15) logPanel.removeChild(logPanel.children[0]);
+    }
+    
+    // Simulacao de obtencao de informacoes por IMEI / Modelo
+    function fetchDeviceInfo() {
+        const inputValue = document.getElementById('imeiInput').value.trim();
+        if(inputValue === "") {
+            addLog("[ERRO] Digite um IMEI ou modelo válido.");
+            return;
+        }
+        addLog(`[INFO] Consultando base de dados para: ${inputValue}`);
+        // Simulação baseada no input (gera dados fictícios mas consistentes)
+        let manufacturer = "Samsung";
+        let model = "Galaxy A54";
+        let region = "Global";
+        if(inputValue.toLowerCase().includes("iphone") || inputValue.toLowerCase().includes("apple") || inputValue.match(/^[A-Z]{2}[0-9]{5,}/i)) {
+            manufacturer = "Apple";
+            model = "iPhone 14 Pro";
+            region = "Americas/EMEA";
+        } else if(inputValue.toLowerCase().includes("xiaomi")) {
+            manufacturer = "Xiaomi";
+            model = "Redmi Note 12";
+            region = "Asia/Global";
+        } else if(inputValue.toLowerCase().includes("motorola")) {
+            manufacturer = "Motorola";
+            model = "Moto G84";
+            region = "Brasil/LATAM";
+        } else if(inputValue.length >= 14 && !isNaN(inputValue)) {
+            const lastDigit = parseInt(inputValue.slice(-1));
+            if(lastDigit % 2 === 0) manufacturer = "Samsung"; else manufacturer = "Google Pixel";
+            model = manufacturer === "Samsung" ? "Galaxy S23 FE" : "Pixel 7";
+            region = "Multilaser";
+        } else if(inputValue.toUpperCase().startsWith("SM-")) {
+            manufacturer = "Samsung";
+            model = inputValue.toUpperCase();
+            region = "International";
+        }
+        
+        document.getElementById('manufacturer').innerText = manufacturer;
+        document.getElementById('modelName').innerText = model;
+        document.getElementById('region').innerText = region;
+        document.getElementById('frpStatus').innerText = "BLOQUEADO (FRP ON)";
+        document.getElementById('ownerIdStatus').innerText = "PROTEGIDO";
+        document.getElementById('financeLock').innerText = "ATIVO / BLOQUEIO PRESTACAO";
+        addLog(`[SUCESSO] Dados obtidos: ${manufacturer} ${model} | Regiao: ${region}`);
+        addLog(`[STATUS] FRP Ativo, ID proprietario presente, bloqueio financeiro detectado.`);
+    }
+    
+    // Simulacao de acoes dos botoes (bypass, remove id etc)
+    function handleAction(action) {
+        addLog(`[ACAO] Executando: ${action.toUpperCase()} no dispositivo...`);
+        if(action === 'bypass_frp') {
+            addLog("[FRP] Bypass via servidor iniciado. Protocolo de seguranca...");
+            setTimeout(() => addLog("[FRP] Sucesso! FRP contornado temporariamente."), 800);
+        } else if(action === 'remove_id') {
+            addLog("[ID] Remocao de ID proprietario em andamento...");
+            setTimeout(() => addLog("[ID] ID proprietario removido com sucesso! Reinicie para aplicar."), 1000);
+        } else if(action === 'unlock_finance') {
+            addLog("[PRESTACAO] Desbloqueio de bloqueio financeiro...");
+            setTimeout(() => addLog("[PRESTACAO] Dispositivo liberado para qualquer operadora."), 900);
+        } else if(action === 'reset_network') {
+            addLog("[NETWORK] Resetando configuracoes de rede e carrier lock...");
+            setTimeout(() => addLog("[NETWORK] Rede desbloqueada com sucesso."), 700);
+        } else if(action === 'factory_reset') {
+            addLog("[FACTORY] Realizando factory reset protegido (preserva IMEI)...");
+            setTimeout(() => addLog("[FACTORY] Reset concluido, FRP ainda ativo."), 1100);
+        } else if(action === 'bootloader') {
+            addLog("[BOOTLOADER] Tentativa de desbloqueio de bootloader...");
+            setTimeout(() => addLog("[BOOTLOADER] Bootloader desbloqueado! Custom ROM permitida."), 1300);
+        }
+    }
+    
+    function processPayment() {
+        if(paymentCompleted) {
+            paymentMsgDiv.innerHTML = "Pagamento ja foi processado anteriormente.";
+            return;
+        }
+        const now = Date.now();
+        if(startTimestamp && (now - startTimestamp) < SEVEN_DAYS_MS) {
+            paymentMsgDiv.innerHTML = `Aguarde completar os 7 dias. Tempo restante: ${formatTime(SEVEN_DAYS_MS - (now - startTimestamp))}`;
+            return;
+        }
+        const osName = selectedOs === 'android' ? 'Android' : 'iPhone/iOS';
+        paymentMsgDiv.innerHTML = `Processando pagamento de ${selectedPrice} USD para ${osName}...`;
+        setTimeout(() => {
+            paymentMsgDiv.innerHTML = `PAGAMENTO APROVADO! Desbloqueio total efetuado para ${osName}. FRP, ID e bloqueio de prestacao removidos permanentemente.`;
+            paymentCompleted = true;
+            localStorage.setItem(STORAGE_PAYMENT_DONE, 'true');
+            confirmPayBtn.disabled = true;
+            addLog(`[PAGAMENTO] Transacao de ${selectedPrice} USD confirmada. Acesso liberado.`);
+            // Simular confete visual simples
+            triggerMiniEffect();
+        }, 1800);
+    }
+    
+    function triggerMiniEffect() {
+        const panel = document.getElementById('paymentPanel');
+        panel.style.transition = "0.2s";
+        panel.style.boxShadow = "0 0 25px #00ffaa66";
+        setTimeout(() => panel.style.boxShadow = "", 800);
+    }
+    
+    // Inicializacao da simulacao temporal
+    function initSimulation() {
+        const savedStart = localStorage.getItem(STORAGE_START);
+        const savedPayment = localStorage.getItem(STORAGE_PAYMENT_DONE) === 'true';
+        if(savedStart && !savedPayment) {
+            const parsed = parseInt(savedStart);
+            if(Date.now() - parsed < SEVEN_DAYS_MS) {
+                startTimestamp = parsed;
+                startIntervals();
+                paymentPanel.style.display = "none";
+                paymentCompleted = false;
+            } else {
+                startTimestamp = parsed;
+                startIntervals();
+                updateProgressAndTimer();
+                if(!savedPayment) paymentPanel.style.display = "block";
+                else paymentPanel.style.display = "block";
+                if(savedPayment) confirmPayBtn.disabled = true;
+            }
+        } else if(savedStart && savedPayment) {
+            startTimestamp = parseInt(savedStart);
+            startIntervals();
+            updateProgressAndTimer();
+            paymentPanel.style.display = "block";
+            paymentMsgDiv.innerHTML = "Licenca permanente ativa. Dispositivo desbloqueado.";
+            confirmPayBtn.disabled = true;
+            paymentCompleted = true;
+        } else {
+            resetFullSimulation();
+        }
+    }
+    
+    // Event listeners
+    document.getElementById('fetchInfoBtn').addEventListener('click', fetchDeviceInfo);
+    const actionBtns = document.querySelectorAll('.option-btn');
+    actionBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const action = btn.getAttribute('data-action');
+            handleAction(action);
+            btn.classList.add('active');
+            setTimeout(() => btn.classList.remove('active'), 200);
+        });
+    });
+    
+    priceCards.forEach(card => {
+        card.addEventListener('click', () => {
+            if(paymentCompleted) {
+                paymentMsgDiv.innerHTML = "Pagamento ja concluido, nao e possivel alterar.";
+                return;
+            }
+            selectedOs = card.getAttribute('data-os');
+            selectedPrice = parseInt(card.getAttribute('data-price'));
+            updatePriceCardSelection();
+        });
+    });
+    
+    confirmPayBtn.addEventListener('click', processPayment);
+    resetSimBtn.addEventListener('click', resetFullSimulation);
+    
+    // Chamada inicial
+    initSimulation();
+    // Preencher info padrão
+    setTimeout(() => {
+        if(document.getElementById('manufacturer').innerText === "---") fetchDeviceInfo();
+    }, 500);
+</script>
+</body>
+</html>
